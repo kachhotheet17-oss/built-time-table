@@ -20,6 +20,18 @@ def create_app() -> Flask:
     app = Flask(__name__, static_folder=static_folder, static_url_path="")
     app.config.from_object(Config)
 
+    @app.after_request
+    def add_cors_headers(response):
+        """Allow the Android app (Capacitor WebView) to call the API."""
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+        return response
+
+    @app.route("/api/<path:_any>", methods=["OPTIONS"])
+    def api_preflight(_any):
+        return ("", 204)
+
     register_routes(app)
     return app
 

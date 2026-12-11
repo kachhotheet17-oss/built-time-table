@@ -18,5 +18,6 @@ class Config:
     DB_USER = os.getenv("DB_USER", "root")
     DB_PASSWORD = os.getenv("DB_PASSWORD", "")
     DB_NAME = os.getenv("DB_NAME", "modern_timetable_db")
+    DB_SSL = os.getenv("DB_SSL", "false").lower() in ("1", "true", "yes")
     PORT = int(os.getenv("PORT", "5000"))
     TOKEN_EXPIRY_SECONDS = int(os.getenv("TOKEN_EXPIRY_SECONDS", str(60 * 60 * 24 * 7)))

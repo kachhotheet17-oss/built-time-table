@@ -1,0 +1,6 @@
+{
+  "appId": "com.chronoflow.timetable",
+  "appName": "ChronoFlow",
+  "webDir": "dist",
+  "server": { "androidScheme": "http", "cleartext": true }
+}

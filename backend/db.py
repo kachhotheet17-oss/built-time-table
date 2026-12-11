@@ -17,6 +17,10 @@ def get_connection(include_db: bool = True):
         "cursorclass": DictCursor,
         "autocommit": False,
     }
+    if Config.DB_SSL:
+        # Cloud MySQL (e.g. TiDB Cloud) requires TLS; use the certifi CA bundle.
+        import certifi
+        params["ssl"] = {"ca": certifi.where()}
     if include_db:
         params["database"] = Config.DB_NAME
     return pymysql.connect(**params)

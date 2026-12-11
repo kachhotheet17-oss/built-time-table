@@ -3,3 +3,5 @@ PyMySQL==1.2.4
 bcrypt==5.0.0
 python-dotenv==1.2.4
 cryptography==50.0.2
+gunicorn==23.0.0
+certifi
